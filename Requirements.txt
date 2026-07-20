@@ -1,0 +1,28 @@
+# Black-Scholes Risk & Pricing Toolkit
+#
+# Install with:  pip install -r requirements.txt
+#
+# Lower bounds are the versions this was developed and tested against.
+# Upper bounds are omitted deliberately: nothing here relies on APIs at risk
+# of imminent removal, and hard pins tend to age worse than they help on a
+# project this size.
+
+# --- numerics and data -------------------------------------------------
+numpy>=1.24
+scipy>=1.10          # stats.norm, optimize.brentq, stats.chi2
+pandas>=2.0
+
+# --- market data -------------------------------------------------------
+# NSE runs a web application firewall that fingerprints the TLS handshake,
+# so Python's `requests` receives a stealth 404 regardless of the headers
+# sent. curl_cffi impersonates Chrome's TLS signature and gets through.
+# It is not interchangeable with `requests` -- the point is the handshake,
+# not the HTTP layer.
+curl_cffi>=0.6
+
+# --- charts and interface ----------------------------------------------
+plotly>=5.18         # smile curves, P&L heatmaps, backtest charts
+streamlit>=1.30      # app.py -- run with `streamlit run app.py`, not `python`
+
+# --- testing -----------------------------------------------------------
+pytest>=7.4          # PYTHONPATH=. pytest tests/ -v
